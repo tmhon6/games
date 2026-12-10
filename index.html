@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d2a4d" />
+  <meta name="description" content="Pick a game to play." />
+  <title>Games</title>
+  <style>
+    :root {
+      --ink: #1f2340; --paper: #fffaf0; --night: #1d2a4d; --gold: #ffd27a;
+      --font: "Trebuchet MS", "Avenir Next Rounded", ui-rounded, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { background: #f3a46b; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--font); color: var(--ink);
+      background: linear-gradient(180deg, #1d2a4d 0%, #3c5a8f 30%, #c98fa0 62%, #f3a46b 100%) fixed;
+      display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+    }
+    /* soft evening sky: a low sun, a few stars, a far line of hills */
+    .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    .sky .sun {
+      position: absolute; left: 50%; bottom: 14%; width: 180px; height: 180px; margin-left: -90px; border-radius: 50%;
+      background: radial-gradient(circle, #fff4c8 0 35%, rgba(255,214,140,0.55) 55%, rgba(255,190,120,0) 72%);
+    }
+    .sky .hills {
+      position: absolute; left: -10%; right: -10%; bottom: 0; height: 22%;
+      background: radial-gradient(120% 100% at 30% 100%, #6b4f6e 60%, transparent 61%),
+                  radial-gradient(90% 90% at 80% 100%, #5a4363 60%, transparent 61%);
+      opacity: 0.55;
+    }
+    .sky i {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.8;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: 0.25; } to { opacity: 0.9; } }
+    @media (prefers-reduced-motion: reduce) { .sky i { animation: none; } .card { transition: none; } }
+
+    header { text-align: center; margin: 14px 0 22px; }
+    h1 {
+      margin: 0; font-size: clamp(40px, 11vw, 68px); letter-spacing: 0.08em; color: #fff;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.25), 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .tag { margin: 6px 0 0; font-size: 18px; color: var(--gold); font-weight: bold; }
+
+    main { width: 100%; max-width: 980px; display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { main { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { main { grid-template-columns: 1fr 1fr 1fr; } }
+
+    .card {
+      display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink);
+      background: var(--paper); border-radius: 24px; padding: 16px; position: relative;
+      box-shadow: 0 6px 0 rgba(20,24,48,0.3), 0 14px 32px rgba(0,0,0,0.25);
+      transition: transform 0.12s ease; -webkit-tap-highlight-color: transparent;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .card:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(20,24,48,0.3); }
+    .card:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+    .card.soon { opacity: 0.75; pointer-events: none; }
+    .card.soon .go { background: #9aa0b4; box-shadow: 0 4px 0 #6d7388; }
+
+    .art { height: 150px; border-radius: 16px; position: relative; overflow: hidden; }
+    .name { font-size: 26px; font-weight: bold; margin-top: 2px; }
+    .what { margin: 0; line-height: 1.45; font-size: 16px; }
+    .go {
+      margin-top: auto; text-align: center; font-weight: bold; font-size: 21px; color: #fff;
+      border-radius: 14px; padding: 14px; background: #4caf6a; box-shadow: 0 4px 0 #2f7d3a;
+    }
+
+    /* Odyssey: a warm-lit window at dusk, a guiding star */
+    .art.odyssey { background: linear-gradient(180deg, #2f4a7a 0%, #6a6f9e 55%, #e8a272 100%); }
+    .art.odyssey .house {
+      position: absolute; left: 50%; bottom: 0; width: 140px; height: 74px; margin-left: -70px;
+      background: #7a4a3a; box-shadow: inset 0 -10px 0 #5b3529;
+    }
+    .art.odyssey .house::before {
+      content: ""; position: absolute; left: -12px; right: -12px; bottom: 100%; height: 40px;
+      background: #3b2a35; clip-path: polygon(0 100%, 50% 0, 100% 100%);
+    }
+    .art.odyssey .win {
+      position: absolute; bottom: 24px; width: 24px; height: 26px; background: #ffd98a;
+      box-shadow: 0 0 18px 4px rgba(255, 200, 110, 0.7);
+    }
+    .art.odyssey .tree {
+      position: absolute; bottom: 0; width: 46px; height: 110px; border-radius: 50% 50% 8px 8px;
+      background: radial-gradient(circle at 40% 30%, #3f6b4a, #1f3b2c);
+    }
+    .art.odyssey .star { position: absolute; right: 22%; top: 18px; font-size: 26px; filter: drop-shadow(0 0 10px #ffc23a); }
+
+    /* Legend of Octo: deep water, light rays, an octopus friend */
+    .art.octo { background: linear-gradient(180deg, #2a8cb5 0%, #13547e 60%, #0b2f52 100%); }
+    .art.octo .ray {
+      position: absolute; top: -20px; width: 40px; height: 200px; background: linear-gradient(rgba(255,255,255,0.28), transparent);
+      transform: rotate(18deg); transform-origin: top;
+    }
+    .art.octo .sand { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: #c8a86b; box-shadow: inset 0 5px 0 #e0c48a; }
+    .art.octo .octo {
+      position: absolute; left: 50%; bottom: 30px; width: 64px; height: 58px; margin-left: -32px;
+      border-radius: 50% 50% 40% 40%; background: radial-gradient(circle at 40% 35%, #ff8fa3, #d9486a);
+    }
+    .art.octo .octo::before, .art.octo .octo::after {
+      content: ""; position: absolute; top: 22px; width: 10px; height: 12px; border-radius: 50%; background: #1b1b2b;
+      box-shadow: inset 3px 2px 0 #fff;
+    }
+    .art.octo .octo::before { left: 16px; } .art.octo .octo::after { right: 16px; }
+    .art.octo .leg {
+      position: absolute; bottom: 18px; width: 12px; height: 26px; border-radius: 0 0 8px 8px; background: #d9486a;
+    }
+    .art.octo .bub { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,0.6); }
+
+    /* USS Adventures: a grey ship on a sunset sea */
+    .art.ship { background: linear-gradient(180deg, #f6c27a 0%, #ee8f6a 45%, #3e6f9c 62%, #1e4870 100%); }
+    .art.ship .sun2 { position: absolute; left: 22%; top: 34px; width: 46px; height: 46px; border-radius: 50%; background: #fff1c2; box-shadow: 0 0 24px 8px rgba(255,230,170,0.6); }
+    .art.ship .hull {
+      position: absolute; left: 50%; bottom: 40px; width: 190px; height: 26px; margin-left: -95px; background: #6c7682;
+      clip-path: polygon(0 0, 100% 0, 92% 100%, 6% 100%);
+    }
+    .art.ship .deck { position: absolute; left: 50%; bottom: 66px; width: 170px; height: 6px; margin-left: -88px; background: #8b95a1; }
+    .art.ship .tower { position: absolute; left: 50%; bottom: 72px; width: 26px; height: 30px; margin-left: 30px; background: #7b8591; }
+    .art.ship .tower::before { content: ""; position: absolute; left: 11px; bottom: 100%; width: 3px; height: 16px; background: #5b6470; }
+    .art.ship .plane { position: absolute; left: 62%; top: 22px; font-size: 18px; transform: rotate(-8deg); }
+    .art.ship .wave { position: absolute; left: 0; right: 0; bottom: 30px; height: 4px; background: rgba(255,255,255,0.35); border-radius: 4px; }
+
+    .tip { max-width: 720px; text-align: center; font-size: 15px; color: #fff; margin: 22px 0 4px; line-height: 1.5; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+    .tip a { color: var(--gold); font-weight: bold; }
+    footer { margin-top: auto; padding-top: 18px; font-size: 12px; color: rgba(31,35,64,0.8); text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div><div class="hills"></div>
+    <i style="left:12%;top:6%"></i><i style="left:30%;top:12%;animation-delay:1s"></i>
+    <i style="left:58%;top:5%;animation-delay:2s"></i><i style="left:78%;top:14%;animation-delay:.5s"></i>
+    <i style="left:90%;top:4%;animation-delay:1.5s"></i><i style="left:45%;top:20%;animation-delay:2.5s"></i>
+  </div>
+
+  <header>
+    <h1>GAMES</h1>
+    <p class="tag">Pick a game and play!</p>
+  </header>
+
+  <main>
+    <a class="card" href="/odyssey/" data-check="/odyssey/">
+      <div class="art odyssey" aria-hidden="true">
+        <div class="tree" style="left:8%"></div><div class="tree" style="right:6%;height:90px"></div>
+        <div class="house"><div class="win" style="left:18px"></div><div class="win" style="right:18px"></div></div>
+        <div class="star">⭐</div>
+      </div>
+      <div class="name">Odyssey</div>
+      <p class="what">One whole day with Minu and Jinu, from breakfast to bedtime, in 18 levels. Play in 3D or 8-bit.</p>
+      <span class="go">Play Odyssey</span>
+    </a>
+
+    <a class="card" href="/legend_of_octo/" data-check="/legend_of_octo/">
+      <div class="art octo" aria-hidden="true">
+        <div class="ray" style="left:14%"></div><div class="ray" style="left:52%"></div><div class="ray" style="left:80%"></div>
+        <div class="sand"></div>
+        <div class="leg" style="left:calc(50% - 26px)"></div><div class="leg" style="left:calc(50% - 10px)"></div>
+        <div class="leg" style="left:calc(50% + 4px)"></div><div class="leg" style="left:calc(50% + 18px)"></div>
+        <div class="octo"></div>
+        <div class="bub" style="left:66%;top:30px;width:12px;height:12px"></div>
+        <div class="bub" style="left:70%;top:12px;width:8px;height:8px"></div>
+      </div>
+      <div class="name">Legend of Octo</div>
+      <p class="what">An adventure with Octo. Drag your left thumb to move and tap A to act.</p>
+      <span class="go">Play Legend of Octo</span>
+    </a>
+
+    <a class="card" href="/uss-adventures/" data-check="/uss-adventures/">
+      <div class="art ship" aria-hidden="true">
+        <div class="sun2"></div><div class="wave"></div>
+        <div class="hull"></div><div class="deck"></div><div class="tower"></div><div class="plane">✈️</div>
+      </div>
+      <div class="name">USS Adventures</div>
+      <p class="what">Adventures on board a big navy ship, with jobs to do all over the deck and below it.</p>
+      <span class="go">Play USS Adventures</span>
+    </a>
+  </main>
+
+  <p class="tip">On an iPhone, open a game, tap Share, then Add to Home Screen to play full screen.</p>
+  <p class="tip">Parents: want to make games like these with your kids? <a href="/odyssey/guide/">Read the step-by-step guide</a>.</p>
+  <footer>© 2026 TM Hong. All rights reserved. Free to play for personal use.</footer>
+
+  <script>
+    // A game whose site doesn't answer yet shows as "coming soon" instead of a broken link.
+    document.querySelectorAll('[data-check]').forEach(function (card) {
+      fetch(card.getAttribute('data-check'), { method: 'HEAD', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) soon(card); })
+        .catch(function () { soon(card); });
+    });
+    function soon(card) { card.classList.add('soon'); card.setAttribute('aria-disabled', 'true'); card.removeAttribute('href'); card.querySelector('.go').textContent = 'Coming soon'; }
+  </script>
+</body>
+</html>
