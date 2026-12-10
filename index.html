@@ -46,9 +46,8 @@
     }
     .tag { margin: 6px 0 0; font-size: 18px; color: var(--gold); font-weight: bold; }
 
-    main { width: 100%; max-width: 980px; display: grid; gap: 18px; grid-template-columns: 1fr; }
+    main { width: 100%; max-width: 820px; display: grid; gap: 18px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { main { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 960px) { main { grid-template-columns: 1fr 1fr 1fr; } }
 
     .card {
       display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink);
@@ -124,6 +123,23 @@
     .art.ship .plane { position: absolute; left: 62%; top: 22px; font-size: 18px; transform: rotate(-8deg); }
     .art.ship .wave { position: absolute; left: 0; right: 0; bottom: 30px; height: 4px; background: rgba(255,255,255,0.35); border-radius: 4px; }
 
+    /* The guide: an open notebook with a pixel sketch and a pencil */
+    .art.guide { background: linear-gradient(180deg, #f7e2b8 0%, #e9c88f 100%); }
+    .art.guide .book {
+      position: absolute; left: 50%; top: 22px; width: 200px; height: 108px; margin-left: -100px;
+      background: linear-gradient(90deg, #fffdf6 49%, #d9cfbd 50%, #fffdf6 51%); border-radius: 6px;
+      box-shadow: 0 8px 16px rgba(80,50,20,0.3);
+    }
+    .art.guide .line { position: absolute; right: 14px; width: 70px; height: 4px; border-radius: 2px; background: #c9d4e6; }
+    .art.guide .sketch { position: absolute; left: 16px; top: 18px; width: 70px; height: 70px; background: #1f2340; border-radius: 4px; }
+    .art.guide .sketch b { position: absolute; background: #fff; }
+    .art.guide .pencil {
+      position: absolute; right: 18%; bottom: 14px; width: 110px; height: 12px; background: #ffb43a; border-radius: 2px;
+      transform: rotate(-28deg); box-shadow: inset -14px 0 0 #f08da0;
+    }
+    .art.guide .pencil::before { content: ""; position: absolute; left: -16px; top: 0; border: 6px solid transparent; border-right: 16px solid #f3d2a2; border-left: 0; }
+    .card.guidecard .go { background: #7048e8; box-shadow: 0 4px 0 #4c2fb0; }
+
     .tip { max-width: 720px; text-align: center; font-size: 15px; color: #fff; margin: 22px 0 4px; line-height: 1.5; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
     .tip a { color: var(--gold); font-weight: bold; }
     footer { margin-top: auto; padding-top: 18px; font-size: 12px; color: rgba(31,35,64,0.8); text-align: center; }
@@ -178,10 +194,23 @@
       <p class="what">Adventures on board a big navy ship, with jobs to do all over the deck and below it.</p>
       <span class="go">Play USS Adventures</span>
     </a>
+
+    <a class="card guidecard" href="guide/">
+      <div class="art guide" aria-hidden="true">
+        <div class="book">
+          <div class="sketch"><b style="left:10px;top:8px;width:24px;height:5px"></b><b style="left:36px;bottom:8px;width:24px;height:5px"></b><b style="left:40px;top:30px;width:7px;height:7px;background:#ffd23f"></b></div>
+          <div class="line" style="top:22px"></div><div class="line" style="top:36px;width:56px"></div>
+          <div class="line" style="top:50px"></div><div class="line" style="top:64px;width:48px"></div>
+        </div>
+        <div class="pencil"></div>
+      </div>
+      <div class="name">Make Your Own Game</div>
+      <p class="what">For grown-ups: a step-by-step guide to making games like these with your kids. Start with a simple 8-bit game, then get fancier.</p>
+      <span class="go">Read the guide</span>
+    </a>
   </main>
 
   <p class="tip">On an iPhone, open a game, tap Share, then Add to Home Screen to play full screen.</p>
-  <p class="tip">Parents: want to make games like these with your kids? <a href="guide/">Read the step-by-step guide</a>.</p>
   <footer>© 2026 TM Hong. All rights reserved. Free to play for personal use.</footer>
 
   <script>
