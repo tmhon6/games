@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#22335d"><title>Our Pocket Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(165deg,#132049,#3e578b 57%,#f9af78);font:17px/1.5 system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:white;text-align:center;padding:15px}
+h1{font-size:clamp(31px,7vw,56px);margin:0;line-height:1.1;text-shadow:0 3px 0 #07153560}p{margin:8px auto 26px;color:#ffe19b;font-weight:bold}
+a:focus-visible{outline:4px solid #ffe47c;outline-offset:4px}
+
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px auto;max-width:630px}
+.sample{display:flex;flex-direction:column;align-items:center;padding:10px 10px 14px;text-align:center;background:#fffaf0;border-radius:19px;text-decoration:none;color:#1f2340;border:1px solid #dfd6c5;box-shadow:0 4px 0 #1a233529}
+.sample b{font-size:clamp(17px,4.4vw,25px);margin:10px 0 3px;line-height:1.2}
+.sample small{font-size:15px;line-height:1.4;margin:0 0 12px}
+.sample em{display:block;margin:auto 0 0;width:100%;padding:10px 4px;border-radius:12px;font-size:17px;font-weight:bold;font-style:normal;background:#284979;color:white}
+.sample:hover em,.sample:focus-visible em{background:#5737b8}
+.scene{position:relative;overflow:hidden;width:100%;aspect-ratio:1.5;border-radius:12px;background-color:#11152d}
+.scene i{position:absolute;display:block}
+.court{background-image:radial-gradient(#394665 1px,transparent 1px);background-size:14px 14px}
+.court:before{content:"";position:absolute;top:50%;left:0;right:0;border-bottom:2px dashed #5b6788}
+.court i{background:#ff7186;left:15%;top:14%;width:32%;height:7%;box-shadow:0 3px #a63456}
+.court i+i{left:49%;top:80%;background:#55e4df;box-shadow:0 3px #287d99}
+.court i+i+i{left:55%;top:34%;width:7%;height:auto;aspect-ratio:1;background:#ffdf6d;box-shadow:-6px 7px #ffb86385,-12px 14px #ff92483b}
+.space{background:radial-gradient(circle at 94% 25%,#ffc779 0 18%,#ec8f64 18% 21%,transparent 21.5%),linear-gradient(160deg,#101738,#623781)}
+.space:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff85 1px,transparent 1px);background-size:38px 32px}
+.space i{width:13%;left:12%;top:20%;aspect-ratio:1;background:#ffe16b;clip-path:polygon(50% 0,65% 34%,100% 40%,75% 65%,80% 100%,50% 82%,20% 100%,25% 65%,0 40%,35% 34%)}
+.space i+i{left:53%;top:37%;width:11%}
+.space i+i+i{clip-path:none;left:32%;top:42%;width:20%;height:50%;aspect-ratio:auto;background:radial-gradient(circle at 50% 40%,#80e4fa 0 10%,#193562 11% 16%,transparent 17%),linear-gradient(#ff7564 0 25%,#fff 25% 53%,#fa605e 53% 77%,#ffc743 78%);clip-path:polygon(50% 0,70% 22%,77% 48%,100% 66%,100% 80%,64% 72%,50% 100%,36% 72%,0 80%,0 66%,23% 48%,30% 22%);transform:rotate(24deg)}
+@media(max-width:410px){.examples{gap:9px}.sample{padding:7px 7px 10px}.sample small{font-size:14px}}
+@media (orientation:landscape) and (max-height:520px){
+ body{padding:8px}h1{font-size:clamp(23px,8dvh,36px)}p{display:none}
+ .examples{margin:10px auto 5px;width:min(93vw,585px)}
+ .sample{padding:8px}.sample b{font-size:19px;margin-top:6px}.sample small{margin-bottom:8px;font-size:14px}
+ .scene{width:min(100%,52dvh);flex:none}.sample em{padding:8px 4px}
+}
+@media (orientation:landscape) and (max-height:340px){.sample small{display:none}.sample b{margin-bottom:8px}}
+</style></head><body>
+<main><h1>Our Pocket Arcade</h1><p>Pick a game to play</p><div class="examples">
+ <a class="sample" href="paddle.html"><span class="scene court" aria-hidden="true"><i></i><i></i><i></i></span><b>Pixel Rally</b><small>Beat the computer to five points.</small><em>Play rally</em></a>
+ <a class="sample" href="rocket.html"><span class="scene space" aria-hidden="true"><i></i><i></i><i></i></span><b>Star Courier</b><small>Dodge rocks and collect ten stars.</small><em>Fly rocket</em></a>
+</div></main></body></html>
