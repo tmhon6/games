@@ -147,6 +147,11 @@
     .art.hollow .dot { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: 0.8; }
 
     /* The guide: an open notebook with a pixel sketch and a pencil */
+    .art.kingdoms { background: linear-gradient(180deg, #17120f 0%, #3a2418 52%, #7a3b22 100%); }
+    .art.kingdoms .moon { position: absolute; right: 16%; top: 18px; width: 34px; height: 34px; border-radius: 50%; background: #f3ddb0; box-shadow: 0 0 22px 6px rgba(243,221,176,0.35); }
+    .art.kingdoms .ridge { position: absolute; left: -10%; right: -10%; bottom: -34px; height: 80px; border-radius: 50% 50% 0 0; background: #0f0b09; }
+    .art.kingdoms .flag { position: absolute; bottom: 30px; width: 40px; height: 62px; margin-left: -20px; background: var(--c); border-radius: 3px 3px 10px 10px; box-shadow: inset 0 -8px 0 rgba(0,0,0,0.22); color: #fff4d6; font: 700 24px/50px serif; text-align: center; }
+    .art.kingdoms .flag::before { content: ""; position: absolute; left: -5px; top: -8px; width: 4px; height: 96px; background: #c9a25a; border-radius: 2px; }
     .art.war { background: linear-gradient(180deg, #11142c 0%, #232b5a 55%, #1d4a6b 100%); }
     .art.war .land { position: absolute; left: 12%; right: 10%; bottom: 14px; height: 78px; background: linear-gradient(90deg, #5f86c8 0 46%, #58b07c 46% 68%, #dd6a5a 68%); border-radius: 46% 54% 40% 48% / 60% 50% 50% 46%; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.22), 0 6px 0 #0b1024; }
     .art.war .mt { position: absolute; bottom: 60px; border: 22px solid transparent; border-bottom: 38px solid #8d8a96; border-top: 0; }
@@ -253,6 +258,17 @@
       <div class="name">Warfare</div>
       <p class="what">Great wars on a 3D map. Start with the Three Kingdoms: pick Wei, Shu or Wu and unite the realm. In Korean or English.</p>
       <span class="go">Play Warfare</span>
+    </a>
+
+    <a class="card" href="/warfare/three-kingdoms/dist/" data-check="/warfare/three-kingdoms/dist/">
+      <div class="art kingdoms" aria-hidden="true">
+        <div class="moon"></div><div class="ridge"></div>
+        <div class="flag" style="left:28%;--c:#3f5fa8">魏</div><div class="flag" style="left:50%;--c:#2f8a5a;bottom:40px">蜀</div>
+        <div class="flag" style="left:72%;--c:#b8402f">吳</div>
+      </div>
+      <div class="name">Three Kingdoms</div>
+      <p class="what">Lead Wei, Shu or Wu and unite China, fight duels on horseback, or follow the story and read the novel. In English or Korean.</p>
+      <span class="go">Play Three Kingdoms</span>
     </a>
 
     <a class="card guidecard" href="guide/">
