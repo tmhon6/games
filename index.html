@@ -180,12 +180,6 @@
     .tip { max-width: 720px; text-align: center; font-size: 15px; color: #fff; margin: 22px 0 4px; line-height: 1.5; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
     .tip a { color: var(--gold); font-weight: bold; }
     footer { margin-top: auto; padding-top: 18px; font-size: 12px; color: rgba(31,35,64,0.8); text-align: center; }
-    .card.guidecard:hover,.card.guidecard:active{transform:none}
-    .guideLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
-    .guideLinks .go{padding:14px 3px;font-size:clamp(16px,4vw,20px);text-decoration:none}
-    .card.guidecard .go:last-child{background:#12665f;box-shadow:0 4px #084e48}
-    .guideLinks .go:focus-visible{outline:3px solid #1b2946;outline-offset:4px}
-    .guideLinks .go:hover{filter:brightness(1.1)}
   </style>
 </head>
 <body>
@@ -277,7 +271,7 @@
       <span class="go">Play Three Kingdoms</span>
     </a>
 
-    <article class="card guidecard">
+    <a class="card guidecard" href="guide/">
       <div class="art guide" aria-hidden="true">
         <div class="book">
           <div class="sketch"><b style="left:10px;top:8px;width:24px;height:5px"></b><b style="left:36px;bottom:8px;width:24px;height:5px"></b><b style="left:40px;top:30px;width:7px;height:7px;background:#ffd23f"></b></div>
@@ -287,9 +281,9 @@
         <div class="pencil"></div>
       </div>
       <div class="name">Make Your Own Game</div>
-      <p class="what">Build a phone game with your kid, one prompt at a time. Pick a guide or use both together.</p>
-      <div class="guideLinks"><a class="go" href="guide/">Claude</a><a class="go" href="guide/chatgpt/">ChatGPT</a></div>
-    </article>
+      <p class="what">Make a phone game with your kid using ChatGPT, Claude, or both. Play the examples and copy the prompts.</p>
+      <span class="go">Read the guide</span>
+    </a>
   </main>
 
   <p class="tip">On an iPhone, open a game, tap Share, then Add to Home Screen to play full screen.</p>

@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#2f4a7a" />
-  <meta name="description" content="A step-by-step guide for parents: make a video game with your kid using Claude, publish it free on GitHub Pages, and play it on a phone. No coding needed." />
-  <title>Make a Video Game with Your Kid, Using Claude</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f4a7a">
+  <meta name="description" content="A parent’s guide to making phone games with ChatGPT, Claude, or both. Play two examples, copy the prompts and publish your own family arcade.">
+  <title>Make a Video Game with Your Kid · ChatGPT and Claude</title>
+  <link rel="canonical" href="https://tmhon6.github.io/games/guide/">
   <style>
     :root { --ink:#1f2340; --muted:#5b6472; --paper:#fffaf0; --accent:#c2613f; --night:#2f4a7a; --line:#e6dfd0;
       --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     * { box-sizing: border-box; }
-    html { background: var(--paper); scroll-behavior: smooth; }
+    html { background: var(--paper);  }
     body { margin: 0; font-family: var(--font); color: var(--ink); font-size: 17px; line-height: 1.6; }
     .hero { background: linear-gradient(180deg, #2f4a7a, #4b679b 55%, #ffb070); color: #fff; padding: 28px 20px 40px; text-align: center; }
     .hero .top { max-width: 860px; margin: 0 auto 18px; display: flex; justify-content: space-between; font-size: 14px; }
@@ -52,12 +53,7 @@
     .url { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; }
     footer { text-align: center; font-size: 13px; color: var(--muted); padding: 24px 20px 40px; border-top: 1px solid var(--line); }
     @media (max-width: 560px) { body { font-size: 16px; } .grow { flex-direction: column; } h2 { font-size: 24px; } }
-
-    .guideTabs{width:fit-content;margin:0 auto 19px;border-radius:24px;border:1px solid #ffffffa6;background:#182f5580;padding:3px;display:flex}
-    .guideTabs>*{min-width:108px;border-radius:23px;font:bold 16px/1.3 var(--font);padding:11px 16px}
-    .guideTabs a{color:#fff;text-decoration:none}
-    .guideTabs a:hover{text-decoration:underline}
-    .guideTabs [aria-current]{color:#172844;background:#fff}
+  
     .hero .top{margin-bottom:11px}
     .hero p{text-shadow:0 1px 3px #112447}
     .hero{background:linear-gradient(180deg,#2f4a7a,#456293 72%,#ffb070)}
@@ -66,141 +62,207 @@
     .prompt .copy{min-height:42px}
     .toc li{break-inside:avoid}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px auto;max-width:630px}
+.sample{display:flex;flex-direction:column;align-items:center;padding:10px 10px 14px;text-align:center;background:#fffaf0;border-radius:19px;text-decoration:none;color:#1f2340;border:1px solid #dfd6c5;box-shadow:0 4px 0 #1a233529}
+.sample b{font-size:clamp(17px,4.4vw,25px);margin:10px 0 3px;line-height:1.2}
+.sample small{font-size:15px;line-height:1.4;margin:0 0 12px}
+.sample em{display:block;margin:auto 0 0;width:100%;padding:10px 4px;border-radius:12px;font-size:17px;font-weight:bold;font-style:normal;background:#284979;color:white}
+.sample:hover em,.sample:focus-visible em{background:#5737b8}
+.scene{position:relative;overflow:hidden;width:100%;aspect-ratio:1.5;border-radius:12px;background-color:#11152d}
+.scene i{position:absolute;display:block}
+.court{background-image:radial-gradient(#394665 1px,transparent 1px);background-size:14px 14px}
+.court:before{content:"";position:absolute;top:50%;left:0;right:0;border-bottom:2px dashed #5b6788}
+.court i{background:#ff7186;left:15%;top:14%;width:32%;height:7%;box-shadow:0 3px #a63456}
+.court i+i{left:49%;top:80%;background:#55e4df;box-shadow:0 3px #287d99}
+.court i+i+i{left:55%;top:34%;width:7%;height:auto;aspect-ratio:1;background:#ffdf6d;box-shadow:-6px 7px #ffb86385,-12px 14px #ff92483b}
+.space{background:radial-gradient(circle at 94% 25%,#ffc779 0 18%,#ec8f64 18% 21%,transparent 21.5%),linear-gradient(160deg,#101738,#623781)}
+.space:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff85 1px,transparent 1px);background-size:38px 32px}
+.space i{width:13%;left:12%;top:20%;aspect-ratio:1;background:#ffe16b;clip-path:polygon(50% 0,65% 34%,100% 40%,75% 65%,80% 100%,50% 82%,20% 100%,25% 65%,0 40%,35% 34%)}
+.space i+i{left:53%;top:37%;width:11%}
+.space i+i+i{clip-path:none;left:32%;top:42%;width:20%;height:50%;aspect-ratio:auto;background:radial-gradient(circle at 50% 40%,#80e4fa 0 10%,#193562 11% 16%,transparent 17%),linear-gradient(#ff7564 0 25%,#fff 25% 53%,#fa605e 53% 77%,#ffc743 78%);clip-path:polygon(50% 0,70% 22%,77% 48%,100% 66%,100% 80%,64% 72%,50% 100%,36% 72%,0 80%,0 66%,23% 48%,30% 22%);transform:rotate(24deg)}
+@media(max-width:410px){.examples{gap:9px}.sample{padding:7px 7px 10px}.sample small{font-size:14px}}
+
+    body{overflow-wrap:anywhere}
+    h2,h3,.hero h1{text-wrap:balance}
+    nav.toc ol{columns:2 260px}
+    li{margin-block:7px}
+    .downloads{text-align:center;font-size:16px;max-width:610px;margin:22px auto 25px}
+    .downloads p{margin:6px auto}
+    .downloads a{font-weight:650}
+    .downloads div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+    .downloads div a{padding:8px 9px;border:1px solid #c3d1e7;border-radius:9px;text-decoration:none;color:#274671;background:#fff;font-size:15px}
+    .path{font-size:16px;font-weight:650}
+    .box.prompt .bt{padding-right:98px}
+    .box.prompt p.code{margin-top:16px;line-height:1.54}
+    .box.tip a,.box.warn a{color:#13529a}
+    code{font-size:.94em;color:#432871}
+    td:first-child{width:36%;font-weight:600}
+    tbody tr:nth-child(even){background:#f6f8fc}
+    .address{border-radius:14px;background:#f0f5ff;border:1px solid #cdd9ef;padding:16px;margin:20px 0}
+    .address label,.address output{display:block;font-weight:bold;color:#203969}
+    .address input{border:1px solid #adbad0;background:white;border-radius:8px;color:inherit;font:inherit;width:100%;max-width:300px;padding:9px;display:block;margin-top:10px}
+    .address output{margin-top:10px;font:600 16px/1.4 ui-monospace,monospace}
+    .jump{display:block;margin:10px 0 0 auto;text-align:right;font-size:14px}
+    :focus-visible{outline:3px solid #1569b2;outline-offset:3px}.hero :focus-visible{outline-color:#ffd23f}
+    @media(max-width:410px){main{padding-inline:14px}.box{padding-inline:13px}td,th{padding:8px 6px;font-size:14px}.hero{padding-inline:12px}.hero p{font-size:16px}.hero .top{padding:0 5px}}
+    @media print{.hero{background:white;color:#1f2340;padding:8px}.hero h1,.hero p{text-shadow:none}.hero h1 span{color:#173564}.dl,.hero .top,.copy,.jump,footer,.address input,.address small,.address label{display:none}main{max-width:none}body{background:white;font-size:11pt}.box,table,figure{break-inside:avoid}h2,h3{break-after:avoid}.scene{print-color-adjust:exact}}
+
+    html{scroll-padding-top:12px}
+    .hero{padding-bottom:32px}
+    .hero .top{margin-bottom:20px}
+    .hero p{text-wrap:balance;max-width:590px}
+    .hero h1{font-size:clamp(32px,5.6vw,53px);margin-bottom:14px}
+    .hero h1 span{display:inline-block}
+    .hero .dl{padding:10px 17px}
+    nav.toc ol{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;list-style:none;padding:0}
+    nav.toc li{margin:0;display:flex;align-items:center}
+    nav.toc a{font-size:16px;font-weight:550;padding:6px 0;line-height:1.4;text-underline-offset:3px}
+    nav.toc a:hover,nav.toc a:focus-visible{color:#401d9b}
+    .old{display:block;height:0}
+    .prompt .bt{min-height:32px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+    .fields input{margin-top:5px;max-width:none;font-weight:400}
+    .gallery{display:grid;grid-template-columns:3fr 1fr;gap:15px;align-items:start}
+    .gallery figure{margin:10px 0}
+    .gallery img{display:block}
+    .gallery figcaption{line-height:1.4}
+    small{font-size:14px}
+    .jump{padding:9px 0;font-weight:600}
+    .downloads .sample{font-size:15px}
+    @media(max-width:615px){
+      .hero{padding:19px 15px 28px}.hero .top{margin-bottom:15px}
+      .hero h1 span{display:block}
+      nav.toc{padding:13px 16px;margin-top:18px}
+      nav.toc ol{column-gap:16px}nav.toc a{font-size:15px}
+      .fields{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr}
+      .gallery figure+figure{max-width:220px;margin-inline:auto}
+      h2{margin-top:27px}
+    }
+    @media print{.fields,.jump{display:none}.gallery,figure{break-inside:avoid}}
+</style>
 </head>
 <body>
   <header class="hero">
     <div class="top"><a href="../">← All games</a><span>Guide for parents</span></div>
-<nav class="guideTabs" aria-label="Choose a guide"><span aria-current="page">Claude</span><a href="chatgpt/">ChatGPT</a></nav>
-    <h1>Make a Video Game <span>with Your Kid, Using Claude</span></h1>
-    <p>A step-by-step guide for parents. No coding needed: you describe the game, Claude writes it, and your kid plays it on a phone.</p>
-    <a class="dl" href="Make-a-Game-with-Claude.docx" download>⬇ Download as a Word file</a>
+    <h1>Make a Video Game <span>with Your Kid</span></h1>
+    <p>Build a phone game with ChatGPT, Claude, or both. Your kid invents the rules and tests each round. You run the chat.</p>
+    <a class="dl" href="Make-a-Game-with-Your-Kid.docx" download>↓ Download the Word guide</a>
   </header>
   <main>
-    <nav class="toc"><b>In this guide</b><ol><li><a href="#how-it-works">How it works</a></li><li><a href="#what-it-costs-honestly">What it costs, honestly</a></li><li><a href="#the-whole-journey-on-one-page">The whole journey on one page</a></li><li><a href="#part-1-one-time-setup">Part 1: One-time setup</a></li><li><a href="#part-2-game-1-start-with-an-8-bit-game">Part 2: Game 1, start with an 8-bit game</a></li><li><a href="#part-3-game-2-get-fancier-with-javascript">Part 3: Game 2, get fancier with JavaScript</a></li><li><a href="#part-4-a-start-page-to-pick-a-game">Part 4: A start page to pick a game</a></li><li><a href="#part-5-keep-improving-the-fun-part">Part 5: Keep improving (the fun part)</a></li><li><a href="#together">Use Claude and ChatGPT together</a></li><li><a href="#who-owns-your-game-copyright-and-licensing">Who owns your game (copyright and licensing)</a></li><li><a href="#the-free-route-optional">The free route (optional)</a></li><li><a href="#tips-from-experience">Tips from experience</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#quick-reference">Quick reference</a></li></ol></nav>
-<figure style="max-width:693px"><img src="img/phones.webp" alt="What you will have at the end: a start page, an 8-bit paddle game and a fancier rocket game, playable on any phone." loading="lazy" width="2032" height="1400"><figcaption>What you will have at the end: a start page and two games, playable on any phone.</figcaption></figure>
-<h2 id="how-it-works">How it works</h2>
-<p>You and your kid dream up a game and describe it in plain English. <b>Claude</b> (an AI assistant made by Anthropic) writes all the code. The code is stored on <b>GitHub</b>, a free website for keeping code. <b>GitHub Pages</b>, a free part of GitHub, turns that code into a web address like <b>your-username.github.io/game-arcade</b>. Your kid opens the link on a phone or tablet and plays. No app store, no installing anything.</p>
-<figure style="max-width:715px"><img src="img/flow.webp" alt="Your idea goes to Claude, which writes the code; GitHub stores it; GitHub Pages turns it into a web address; your kid plays on a phone." loading="lazy" width="2200" height="546"></figure>
-<p>After the one-time setup, making a change is as simple as typing a message such as "make the paddles bigger" and clicking one button. A minute or two later the new version is on your kid's phone.</p>
-<h3>What you will build in this guide: start simple, then get fancier</h3>
-<ul><li><b>Game 1, an 8-bit game in Python.</b> You start with the simplest kind of game: chunky pixels, beepy sounds and easy rules, like the arcade games of the 1980s. The example is a paddle-and-ball game in the style of Pong. Python is a friendly programming language, and pygame is a popular kit for making games with it. A tool called pygbag lets the Python game run in a web browser.</li><li><b>Game 2, a fancier game in JavaScript.</b> Once the first game works, you step up: smooth movement, glowing effects and more to do. JavaScript is the language web browsers speak natively, so these games load instantly and run very smoothly.</li><li><b>A start page</b> where your kid taps the game they want to play.</li><li><b>Then as fancy as you like.</b> The same steps lead to bigger games with levels, a story, and even 3D worlds (Part 5).</li></ul>
-<p><b>Why start with 8-bit?</b> A small, simple game comes together in one evening, so you and your kid learn the routine (ask, merge, play) on something easy, and get a win right away. Each new game can then be a little fancier than the last.</p>
-<p>You do not need to understand Python or JavaScript. You only need to know which one to ask for. This guide tells you when.</p>
-<h2 id="what-it-costs-honestly">What it costs, honestly</h2>
-<p>GitHub and the web hosting are free. Claude needs a paid plan for this. Everything in this guide happens by chatting with Claude inside a <b>project</b> that is connected to GitHub, where Claude writes the code, saves it to GitHub and asks you to accept it. Those projects come with the paid plans (Pro and up). On the free plan you can chat about a game, and even attach a GitHub repository so Claude can read it, but Claude can't save changes to GitHub or publish anything. Don't want to pay? See <a href="#the-free-route-optional">the free route</a>: it works, with more clicking.</p>
-<div class="tw"><table><thead><tr><th>What</th><th>Plan you need</th><th>Cost (Dec 2026)</th></tr></thead><tbody><tr><td>Claude account</td><td>Pro (projects that write to GitHub are not in the free plan)</td><td>$20 per month, or $17 per month if you pay for a year ($200)</td></tr><tr><td>GitHub account</td><td>Free</td><td>$0</td></tr><tr><td>GitHub Pages (the web address)</td><td>Free, for a public repository</td><td>$0</td></tr><tr><td>GitHub Actions (the automatic publishing)</td><td>Free, for a public repository</td><td>$0</td></tr><tr><td>Total</td><td></td><td>About $20 per month while you are building</td></tr></tbody></table></div>
-<div class="box tip"><div class="bt">💡 Good to know</div><p>You can cancel Claude Pro whenever you like. The games stay online for free afterwards, because GitHub hosts them, not Claude. You just can't ask Claude for changes until you subscribe again.</p><p>Pro has usage limits that reset every few hours. A typical evening of game-making fits well. If you hit the limit, Claude simply waits and continues later. The bigger Max plans (from $100 per month) are not needed.</p><p>A <b>public</b> repository means anyone could find and read the game's code. That's normal and fine for a kids' game, but see the privacy tips below. Keeping it private and still hosting it needs a paid GitHub plan (GitHub Pro), so this guide uses public.</p></div>
-<div class="box warn"><div class="bt">⚠️ Heads up</div><p>Claude accounts are for adults (18+), and GitHub accounts need you to be at least 13. Make both accounts in <b>your</b> name. Your kid designs and plays; you type and click.</p></div>
-<h2 id="the-whole-journey-on-one-page">The whole journey on one page</h2>
-<p>The journey has two parts. <b>Part A, Setup</b>, you do once. <b>Part B, Game development</b>, is where you make games, and you come back to it again and again.</p>
-<figure style="max-width:715px"><img src="img/road-setup.webp" alt="Part A, Setup, steps 1 to 6: make a Claude account, make a GitHub account, make a repository, connect GitHub to Claude, start a Claude project, turn on GitHub Pages." loading="lazy" width="1600" height="400"></figure>
-<figure style="max-width:715px;margin-top:34px"><img src="img/road-games.webp" alt="Part B, Game development, steps 7 to 12: an 8-bit game, accept the change, play on a phone, a fancier game, a start page, keep improving." loading="lazy" width="1600" height="400"></figure>
-<h2 id="part-1-one-time-setup">Part 1: One-time setup</h2>
-<p>Do this on a computer (laptop or desktop). It takes about 45 minutes. Later, you can make changes from a phone too, using the Claude app.</p>
-<h3 class="step"><span class="n">1</span>Make a Claude account and choose Pro</h3>
-<ol><li>Go to <b><a href="https://claude.ai">claude.ai</a></b> and click <b>Sign up</b>. You can use your email address or "Continue with Google".</li><li>Follow the email or code confirmation.</li><li>Open the menu with your name (bottom left) and choose <b>Upgrade</b> (or go to <b><a href="https://claude.com/pricing">claude.com/pricing</a></b>). Pick <b>Pro</b> and enter payment details.</li></ol>
-<h3 class="step"><span class="n">2</span>Make a GitHub account (free)</h3>
-<ol><li>Go to <b><a href="https://github.com/signup">github.com/signup</a></b>.</li><li>Enter your email, a password and a <b>username</b>. Choose the username carefully: it becomes part of the game's web address (your-username.github.io/...). Avoid your kids' real names.</li><li>Solve the puzzle that proves you are human, then type the code GitHub emails you.</li><li>If GitHub asks which plan you want, choose <b>Free</b>. Skip any questions about teams or surveys.</li></ol>
-<h3 class="step"><span class="n">3</span>Make a repository (the folder for your games)</h3>
-<p>A <b>repository</b> (or "repo") is just a folder on GitHub that also remembers every older version of your files. One repository will hold all your games and the start page.</p>
-<ol><li>While signed in to GitHub, go to <b><a href="https://github.com/new">github.com/new</a></b> (or click the <b>+</b> at the top right and choose <b>New repository</b>).</li><li><b>A.</b> Repository name: type <b>game-arcade</b> (or any name with no spaces; use dashes).</li><li><b>B.</b> Visibility: choose <b>Public</b>.</li><li><b>C.</b> Turn on <b>Add README</b>. (This puts one small file in the folder, which Claude needs to get started.)</li><li><b>D.</b> Click <b>Create repository</b>.</li></ol>
-<figure style="max-width:572px"><img src="img/newrepo.webp" alt="Simplified drawing of GitHub's Create a new repository page" loading="lazy" width="1616" height="1264"></figure>
-<h3 class="step"><span class="n">4</span>Connect GitHub to Claude</h3>
-<p>This gives Claude permission to put code into your repository. You do it once.</p>
-<ol><li>Sign in at <b><a href="https://claude.ai">claude.ai</a></b> and open the <b>Code</b> section (in the left sidebar), or go straight to <b><a href="https://claude.ai/code">claude.ai/code</a></b>.</li><li>Claude asks you to connect GitHub. Click the <b>Connect GitHub</b> button (1). GitHub opens and asks whether to authorize Claude. Click <b>Authorize</b>.</li><li>Install the <b>Claude GitHub App</b> on your repository: go to <b><a href="https://github.com/apps/claude">github.com/apps/claude</a></b> and click <b>Install</b> (or <b>Configure</b>). Choose your account, then <b>Only select repositories</b> (2), pick <b>game-arcade</b>, and click <b>Install</b> (3).</li><li>Back in Claude, if it offers to set up an environment called <b>Default</b>, accept it as it is.</li></ol>
-<figure style="max-width:693px"><img src="img/connect.webp" alt="Simplified drawing of connecting GitHub to Claude and installing the Claude GitHub App" loading="lazy" width="1778" height="780"></figure>
-<div class="box tip"><div class="bt">💡 Good to know</div><p>If later Claude says it cannot see your repository, the app install in step 3 is the usual cause. Go to <b><a href="https://github.com/settings/installations">github.com/settings/installations</a></b>, click <b>Configure</b> next to Claude, and make sure <b>game-arcade</b> is listed under Repository access.</p></div>
-<h3 class="step"><span class="n">5</span>Start a Claude project (your game studio)</h3>
-<p>A <b>project</b> is one ongoing conversation where you tell Claude what you want. Claude starts a separate <b>thread</b> for each task, works on it, and reports back. It remembers your decisions between sessions.</p>
-<ol><li>In Claude's <b>Code</b> section (<b><a href="https://claude.ai/code">claude.ai/code</a></b>), click <b>Projects</b> in the left sidebar (if you don't see it, look under <b>More</b>). Then click <b>New project</b>.</li><li><b>Name:</b> Game Arcade.</li><li><b>What do you want to work on?:</b> something like "Fun phone games for my kids, playable in a web browser."</li><li><b>Context:</b> click <b>+</b> and add your <b>game-arcade</b> repository (1).</li><li>Leave <b>Project coordinator</b> on. Click <b>Create project</b> (2).</li></ol>
-<figure style="max-width:506px"><img src="img/newproject.webp" alt="Simplified drawing of Claude's New project dialog" loading="lazy" width="1376" height="1148"></figure>
-<div class="box tip"><div class="bt">💡 The right kind of project</div><p>Claude also has simpler "classic" projects for plain chatting. Those can read files but can't save code to GitHub. Make sure you start your project from the <b>Code</b> section, and that the <b>Context</b> box lets you add your GitHub repository.</p></div>
-<div class="box tip"><div class="bt">💡 Don't see "Projects"?</div><p>Projects are new (a "beta") and are still being switched on for Pro accounts. If you don't see <b>Projects</b>, there is a link to join the waitlist. Meanwhile you can do everything in this guide in a single chat in the <b>Code</b> section: at <b><a href="https://claude.ai/code">claude.ai/code</a></b>, pick <b>game-arcade</b> in the repository selector under the message box, then paste the same prompts. The only difference is that each session is a separate conversation, so give it the "ground rules" below at the start of each one.</p></div>
-<h4>Give your project its "ground rules"</h4>
-<p>Project instructions are standing rules Claude follows in every thread. Click the <b>gear</b> at the top of the project, go to <b>Memory</b>, then <b>Project instructions</b>, and paste this:</p>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">This project makes simple, kid-friendly games for my kids (ages [6 and 9]) to play on phones and tablets in a web browser. I am not a programmer: explain things in plain language and keep messages short.</p><p class="code">- Everything lives in the game-arcade repository. Each game gets its own folder. The start page is index.html at the top of the repository.</p><p class="code">- Publish the whole site to GitHub Pages with one GitHub Actions workflow. Python games use pygame-ce and are converted for the web with pygbag. JavaScript games need no build step.</p><p class="code">- Games must work on a phone with touch only: big on-screen buttons, no keyboard needed. Keyboard controls can work too on a computer.</p><p class="code">- Never use real names, photos, addresses or schools in the games.</p><p class="code">- When a change is ready and the checks pass, merge the pull request yourself and tell me when it is live, with the link.</p><button class="copy" type="button">Copy</button></div>
-<p>Don't want Claude to merge on its own? Delete the last line, and you will click <b>Merge</b> yourself (Step 8).</p>
-<h3 class="step"><span class="n">6</span>Turn on GitHub Pages</h3>
-<p>This tells GitHub to publish your games to a web address. Do it now so the first game can go live as soon as it's ready. The publishing is done by <b>GitHub Actions</b>, GitHub's robot helper, which puts the newest version online after every change.</p>
-<ol><li>On GitHub, open your <b>game-arcade</b> repository and click <b>Settings</b> (the gear tab near the top).</li><li>In the left menu, click <b>Pages</b> (1).</li><li>Under <b>Build and deployment</b>, set <b>Source</b> to <b>GitHub Actions</b> (2). That's it: there is no Save button for this choice.</li><li>After your first game is merged (Step 8), come back here: the page shows <b>Your site is live at ...</b> with your link (3).</li></ol>
-<figure style="max-width:638px"><img src="img/pages.webp" alt="Simplified drawing of GitHub Settings, Pages, with Source set to GitHub Actions" loading="lazy" width="1736" height="874"></figure>
-<h2 id="part-2-game-1-start-with-an-8-bit-game">Part 2: Game 1, start with an 8-bit game</h2>
-<p>The first game is a classic: two paddles and a bouncing ball, in chunky 8-bit pixels. It is small, quick to build and fun straight away, and it teaches you the whole routine. Sit down with your kid and let them pick the twist: who plays, what the ball looks like, what happens when someone scores. Keep it simple. You can always add more later.</p>
-<h3 class="step"><span class="n">7</span>Ask Claude for the first game</h3>
-<p>In your project conversation, paste this and change the bracketed parts to your kid's idea:</p>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Let's make our first game: a simple 8-bit paddle-and-ball game, in the style of Pong. Use Python with pygame-ce, and convert it for the web with pygbag.</p><p class="code">The game: [two paddles, one at the top of the screen and one at the bottom, bounce a ball back and forth. The ball gets a little faster on every hit. Miss it and the other side scores. First to 5 wins. Play against the computer, or two players on one phone, one at each end.]</p><p class="code">Put it in a folder called [paddle-pals]. On a phone, you move your paddle by dragging a finger on your half of the screen. Use chunky 8-bit pixel graphics and beepy sounds that you make in code, with no picture or sound files.</p><p class="code">Set up a GitHub Actions workflow that builds the game and publishes the site to GitHub Pages, with this game at /[paddle-pals]/.</p><p class="code">When it's ready, tell me in simple words what you made and how to play.</p><button class="copy" type="button">Copy</button></div>
-<p>Claude starts a thread and gets to work. This usually takes 10 to 30 minutes. You can close the laptop; Claude keeps working in the cloud. You will see the thread change from <b>working</b> to <b>ready for review</b> (or a message that it is live).</p>
-<p>When the work is ready, Claude opens a <b>pull request</b>. That is Claude asking: "Here are my changes, may I add them to the real game?" (Some websites call it a <b>merge request</b>. It is the same thing.)</p>
-<figure style="max-width:583px"><img src="img/chat.webp" alt="Simplified drawing of a Claude project conversation asking for an 8-bit paddle game" loading="lazy" width="1536" height="1284"></figure>
-<h3 class="step"><span class="n">8</span>Accept the change ("merge")</h3>
-<p><b>Merging</b> means accepting the pull request, so the changes join <b>main</b>, the real version of the game that gets published. GitHub first runs small automatic tests called <b>checks</b>: a green tick means all good, a red X means something to fix.</p>
-<p>If your ground rules let Claude merge, it does this for you, and you can skip to Step 9. Otherwise:</p>
-<ol><li>Click the <b>pull request</b> link in Claude's message. It opens on GitHub.</li><li>Wait until the checks show a green tick. Scroll down and click <b>Merge pull request</b>, then <b>Confirm merge</b> (1).</li><li>That's it. GitHub Actions now publishes the game. This takes about 2 minutes (you can watch it in the <b>Actions</b> tab: yellow dot = working, green tick = done).</li></ol>
-<figure style="max-width:583px"><img src="img/merge.webp" alt="Simplified drawing of a GitHub pull request with the Merge pull request button" loading="lazy" width="1536" height="776"></figure>
-<h3 class="step"><span class="n">9</span>Play it on a phone</h3>
-<ol><li>Open the link on your kid's phone or tablet: <b>https://your-username.github.io/game-arcade/paddle-pals/</b> (with your own username).</li><li>The first time, a Python game takes 10 to 30 seconds to load, because the phone downloads a small Python engine. If it says something like "Ready to start", tap the screen.</li><li>To make it feel like an app: on iPhone tap <b>Share</b>, then <b>Add to Home Screen</b>. On Android tap the <b>⋮</b> menu, then <b>Add to Home screen</b>.</li></ol>
-<div class="box tip"><div class="bt">🎉 Share it</div><p>Text the link to grandparents and friends. Anyone with the link can play, on any phone, tablet or computer.</p></div>
-<h2 id="part-3-game-2-get-fancier-with-javascript">Part 3: Game 2, get fancier with JavaScript</h2>
-<p>Now step up. The 8-bit game taught you the routine, so the second game can be fancier. JavaScript games load instantly, move more smoothly, and can grow into fancy 3D graphics later. Same steps as before: describe it, merge, play.</p>
-<div class="tw"><table><thead><tr><th></th><th>Python (pygame + pygbag)</th><th>JavaScript</th></tr></thead><tbody><tr><td>Look and feel</td><td>Retro, 8-bit, chunky pixels</td><td>Smooth and modern, up to full 3D</td></tr><tr><td>First load on a phone</td><td>10 to 30 seconds</td><td>About a second</td></tr><tr><td>Good for</td><td>Classic arcade, maze and platform games</td><td>Fast action, touch and swipe games, 3D worlds</td></tr><tr><td>Bonus</td><td>Your kid can learn Python from the code later</td><td>Runs everywhere with no extra engine</td></tr></tbody></table></div>
-<h3 class="step"><span class="n">10</span>Ask Claude for the second game</h3>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Now let's make a fancier second game, this time in plain JavaScript (no Python, no build step), in a folder called [star-rocket].</p><p class="code">The game: [a rocket at the bottom of the screen catches falling stars and dodges rocks. Drag a finger to move. Every 10 stars it gets faster and the level goes up. Three lives.]</p><p class="code">Make it look polished: a starry background, glowing stars, little sound effects (off until the player taps), and a game-over screen with "Play again".</p><p class="code">Make sure the publishing workflow includes it at /[star-rocket]/.</p><button class="copy" type="button">Copy</button></div>
-<p>Merge it (or let Claude), wait two minutes, and open <b>your-username.github.io/game-arcade/star-rocket/</b>.</p>
-<h2 id="part-4-a-start-page-to-pick-a-game">Part 4: A start page to pick a game</h2>
-<h3 class="step"><span class="n">11</span>Ask Claude for the start page</h3>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Make a start page at the top of the site (index.html) called "[Our Arcade]". Show a big card for each game, with a picture, a one-line description and a Play button. Make it look great on a phone.</p><p class="code">Add a small "Back to arcade" button to each game. Whenever we add a new game later, add a card for it here too.</p><button class="copy" type="button">Copy</button></div>
-<p>Now the main link, <b>your-username.github.io/game-arcade/</b>, opens the arcade. This is the one link to put on your kid's home screen.</p>
-<h2 id="part-5-keep-improving-the-fun-part">Part 5: Keep improving (the fun part)</h2>
-<h3 class="step"><span class="n">12</span>Ask for changes, again and again</h3>
-<figure style="max-width:528px"><img src="img/loop.webp" alt="The change loop: kid has an idea, you ask Claude, merge the change, refresh and play" loading="lazy" width="1800" height="938"></figure>
-<p>Every new idea follows the same loop. Just write what you want in your project conversation, the way you would text a friend who is good with computers. Some examples:</p>
-<ul><li>"In Paddle Pals, turn the ball into a little dragon that breathes fire every time it hits a paddle."</li><li>"Add a level 2 to Star Rocket with meteors that zig-zag."</li><li>"My son wants a boss at the end: a giant robot that throws gears."</li><li>"Add happy music, with a button to turn it off."</li><li>"Save the high score on the phone and show it on the start page."</li><li>"The buttons are too small for my daughter's fingers. Make them bigger."</li><li>"Here is a drawing my kid made (attached). Make the hero look like this."</li><li>"Make a third game: a soccer penalty shoot-out in JavaScript, and add it to the arcade."</li></ul>
-<h3>How to report a problem</h3>
-<p>Say what you did, what you expected, and what happened instead. Which phone it was helps too. For example:</p>
-<div class="box prompt"><div class="bt">📋 Example bug report</div><p class="code">On my iPhone, in Star Rocket, after game over I tap "Play again" and nothing happens. I expected a new game to start. On the laptop it works.</p><button class="copy" type="button">Copy</button></div>
-<p>You can also attach a screenshot to your message. Claude will look at it.</p>
-<h3>Level up: make each game a little fancier</h3>
-<p>Once your 8-bit game and your JavaScript game work, keep climbing one rung at a time. There is no rush: every rung is a complete, playable game.</p>
-<ol><li><b>8-bit.</b> Simple rules and chunky pixels: a paddle game, a snake that grows, a maze. (Python)</li><li><b>Smooth 2D.</b> Glow, particles, sound and speed-ups, like Star Rocket. (JavaScript)</li><li><b>Bigger games.</b> Several levels, a story, a boss, a saved high score, two players.</li><li><b>3D.</b> A small world your kid can walk or roll around in. (JavaScript with three.js)</li></ol>
-<div class="box prompt"><div class="bt">📋 When you are ready for 3D, copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Let's make our fanciest game yet: a 3D game in JavaScript using three.js, in a folder called [marble-run].</p><p class="code">The game: [roll a marble through an obstacle course floating in the sky, collecting gems. Drag a finger to roll. Three courses, each a bit harder.]</p><p class="code">Give it soft lighting and shadows, keep it running smoothly on a phone, and add it to the start page.</p><button class="copy" type="button">Copy</button></div>
-<h3>What it can grow into</h3>
-<p>Once you are comfortable, games can get much bigger: 3D worlds, multiple levels, even a game where two phones play together. These pictures are from Odyssey (tmhon6.github.io/odyssey), a game built exactly this way, one message at a time.</p>
-<div class="grow"><figure><img src="img/boxing.webp" alt="A 3D cartoon boxing match in a schoolyard" loading="lazy"><figcaption>A 3D cartoon boxing match in a schoolyard</figcaption></figure><figure><img src="img/defense.webp" alt="A tower-defense level on a bedroom floor" loading="lazy"><figcaption>A tower-defense level on a bedroom floor</figcaption></figure></div>
-<h2 id="together">Use Claude and ChatGPT together</h2>
-<p>Either tool can take the first turn. If Claude built the game, save a working copy and give <a href="https://chatgpt.com/">ChatGPT</a> the current files or the exact GitHub branch it can access. It won’t know what you decided in the other chat. Leave out passwords, keys and personal details.</p>
-<div class="box prompt"><div class="bt">Ask the other tool to review</div><button class="copy" type="button" aria-live="polite">Copy</button><p class="code">I’m sharing the current game. Review it without editing anything. Imagine a child playing on a small phone. Find up to three problems with touch controls, difficulty or restarting. For each one, give me a way to reproduce it and one small fix. Separate what you tested from what you inferred.</p></div>
-<p>Try the suggested tests with your kid. Take one observation back to Claude, ask for one change and test it on your phone. Let one tool edit at a time. If you merge a change, have the next tool start from the updated <code>main</code> branch.</p>
-<p><a href="chatgpt/#together">See a worked example in the ChatGPT guide</a>, or <a href="chatgpt/">start with ChatGPT</a>.</p>
-<h2 id="who-owns-your-game-copyright-and-licensing">Who owns your game (copyright and licensing)</h2>
-<p>This is general information, not legal advice. Rules differ by country, and the rules for work made with AI help are still being settled.</p>
-<ul><li><b>Public means anyone can look.</b> Free GitHub Pages needs a public repository, so anyone can see your game's code, pictures and sounds. GitHub's terms also let other GitHub users view it and make a copy inside GitHub (a "fork"). Making the repository private later doesn't remove copies people already made.</li><li><b>No license means "all rights reserved".</b> If you add no license, normal copyright rules apply: others may look, but they are not allowed to copy, share or build on your work.</li><li><b>Say it clearly anyway.</b> A <b>LICENSE</b> file and a copyright line at the bottom of each page tell everyone the rules. The line can be as simple as: <b>© 2026 [Your Name]. All rights reserved. Free to play for personal use.</b></li><li><b>Want to share instead?</b> Pick an open license, which lets others reuse your work on your terms. <a href="https://choosealicense.com">choosealicense.com</a> explains the common ones in plain words, or just ask Claude.</li></ul>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Add a LICENSE file to the repository that says: © [2026] [Your Name]. All rights reserved. Free to play for personal use. No open license. Put the same line at the bottom of the start page and every game's title screen.</p><button class="copy" type="button">Copy</button></div>
-<div class="box warn"><div class="bt">⚠️ Keep it yours, and keep it private</div><p><b>Make it original.</b> "A game like Pong" or "a maze game" is fine, because nobody owns a kind of game. Don't copy characters, names, music or pictures from games, films or shows you didn't make. Ask Claude for your own designs and names instead.</p><p><b>Leave out personal details.</b> No kids' full names, faces, home address, school or town in a public repository. Use nicknames and made-up places.</p></div>
-<h2 id="the-free-route-optional">The free route (optional)</h2>
-<p>You can make simple games without paying for Claude. The difference: on the free plan Claude can't save anything to GitHub for you, so <b>you</b> carry each game from Claude to GitHub by downloading a file and uploading it. It works best for small games that fit in <b>one file</b>.</p>
-<div class="tw"><table><thead><tr><th></th><th>Pro project (main guide)</th><th>Free route</th></tr></thead><tbody><tr><td>Cost</td><td>About $20 per month</td><td>$0</td></tr><tr><td>Who saves the game to GitHub</td><td>Claude</td><td>You: download, then upload</td></tr><tr><td>Kinds of games</td><td>Anything, including 8-bit Python games and 3D</td><td>One-file JavaScript games (Python games need a build step Claude can't run for you here)</td></tr><tr><td>Making a change</td><td>Ask, then merge</td><td>Ask, download the new file, upload it again</td></tr><tr><td>Limits</td><td>Generous</td><td>A smaller number of messages, resetting about every five hours</td></tr></tbody></table></div>
-<h3 class="step"><span class="n">F1</span>Accounts, repository and Pages</h3>
-<ol><li>Make a free Claude account at <b><a href="https://claude.ai">claude.ai</a></b> and a free GitHub account (Step 2).</li><li>Make a public repository called <b>game-arcade</b> with a README (Step 3). Skip Steps 4 and 5.</li><li>Turn on Pages, but choose differently from Step 6: <b>Settings</b>, <b>Pages</b>, Source <b>Deploy from a branch</b>, Branch <b>main</b> and <b>/ (root)</b>, then <b>Save</b>.</li></ol>
-<h3 class="step"><span class="n">F2</span>Ask for the game as one file</h3>
-<p>In an ordinary Claude chat, paste this:</p>
-<div class="box prompt"><div class="bt">📋 Copy and paste this to Claude (change the parts in [brackets])</div><p class="code">Make a simple 8-bit style paddle-and-ball game, in the style of Pong, as ONE single HTML file with all the JavaScript and CSS inside it. No other files: draw everything and make the sounds in code.</p><p class="code">[Two paddles, one at the top and one at the bottom. First to 5 wins. Play against the computer, or two players on one phone.] On a phone you move your paddle by dragging a finger on your half of the screen. Use chunky pixel graphics.</p><button class="copy" type="button">Copy</button></div>
-<h3 class="step"><span class="n">F3</span>Save it on your computer</h3>
-<ol><li>Claude shows the game in a panel next to the chat. You can usually play it right there first.</li><li>Use the panel's <b>Download</b> option (or <b>Copy</b>, then paste into a plain text editor and save).</li><li>Make a folder called <b>paddle-pals</b> and save the file inside it as <b>index.html</b>.</li></ol>
-<h3 class="step"><span class="n">F4</span>Upload it to GitHub</h3>
-<ol><li>Open your <b>game-arcade</b> repository on GitHub.</li><li>Click <b>Add file</b>, then <b>Upload files</b>.</li><li>Drag the whole <b>paddle-pals</b> folder onto the page.</li><li>Click <b>Commit changes</b> (keep "Commit directly to the main branch").</li><li>Wait a minute or two, then open <b>your-username.github.io/game-arcade/paddle-pals/</b>.</li></ol>
-<h3 class="step"><span class="n">F5</span>Changes and more games</h3>
-<ul><li><b>A change:</b> in the same chat, ask for it and add "give me the whole file again". Download it, open the <b>paddle-pals</b> folder on GitHub, and upload the new <b>index.html</b> there. It replaces the old one.</li><li><b>A new game:</b> same steps, with a new folder name.</li><li><b>A start page:</b> ask for "one index.html start page with a card for each game, linking to paddle-pals/ and [star-rocket]/", and upload it at the top of the repository, not in a folder.</li><li><b>When to switch to Pro:</b> when a game outgrows one file, you want 8-bit Python games or 3D, or the uploading gets old. Your repository carries over: start at Step 4, and in Step 6 switch Pages to <b>GitHub Actions</b>.</li></ul>
-<h2 id="tips-from-experience">Tips from experience</h2>
-<ul><li><b>Small steps win.</b> Ask for one or two changes at a time, play them, then ask for the next. A huge wish list in one message is harder to get right.</li><li><b>Let your kid be the boss.</b> They name the characters, pick the colours and test every version. Kids are excellent bug finders.</li><li><b>Test on the phone they actually use.</b> iPhones and Android phones sometimes behave differently.</li><li><b>Be specific about feel.</b> "The jump feels floaty, make it snappier" works better than "fix the jump".</li><li><b>Nothing is ever lost.</b> GitHub keeps every version. If a change goes wrong, write: "Undo the last change, the old version was better."</li><li><b>Ask Claude to explain.</b> "How does the scoring work in this game?" is a great way for an older kid to start learning to code.</li><li><b>Keep it kid-safe and private.</b> The code is public. Don't put real names, photos, the school or your address in a game. Invent fun names instead.</li><li><b>Make it original.</b> Use your own characters and ideas rather than copying a famous game or character. It is more fun anyway.</li><li><b>Pace your usage.</b> On Pro, a long session can reach the limit. Claude pauses and continues when it resets, usually within a few hours.</li></ul>
-<h2 id="troubleshooting">Troubleshooting</h2>
-<div class="tw"><table><thead><tr><th>Problem</th><th>What to do</th></tr></thead><tbody><tr><td>I don't see "Projects" in Claude.</td><td>Projects are still rolling out. Join the waitlist from the link shown, and meanwhile chat in the Code section (<a href="https://claude.ai/code">claude.ai/code</a>) with game-arcade picked under the message box (see Step 5).</td></tr><tr><td>Claude says it can't see or push to my repository.</td><td>Install the Claude GitHub App on that repository: <a href="https://github.com/settings/installations">github.com/settings/installations</a>, Configure next to Claude, add game-arcade under Repository access.</td></tr><tr><td>My link shows "404 File not found".</td><td>Wait 2 to 5 minutes after merging. Check Settings, Pages, Source is "GitHub Actions". Check the address: it ends with your repository name and a slash.</td></tr><tr><td>There's a red X in the Actions tab or on the pull request.</td><td>Tell Claude: "The GitHub Actions run failed, please fix it." It can read the error itself.</td></tr><tr><td>The phone still shows the old version.</td><td>Pull down to refresh. On an iPhone home-screen app, close it fully and open it again. Wait a couple of minutes after merging.</td></tr><tr><td>The Python game is stuck loading.</td><td>The first load is slow (up to 30 seconds). Tap the screen if it says it is ready. Try Wi-Fi. If it never starts, tell Claude which phone and what you see.</td></tr><tr><td>No sound on iPhone.</td><td>Check the silent switch on the side of the phone, and tap the screen once. Browsers only allow sound after a tap.</td></tr><tr><td>The Merge button is grey or says there are conflicts.</td><td>Tell Claude: "The pull request has conflicts, please fix them." Two threads probably changed the same file.</td></tr><tr><td>Claude stopped and says I reached my usage limit.</td><td>Nothing is lost. It continues on its own when the limit resets (the message says when).</td></tr><tr><td>A change broke the game.</td><td>Tell Claude what broke, or say: "Go back to the version from before the last change."</td></tr></tbody></table></div>
-<h2 id="quick-reference">Quick reference</h2>
-<div class="tw"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody><tr><td>Claude (sign up, chat)</td><td><a href="https://claude.ai">claude.ai</a></td></tr><tr><td>Your Claude projects (Code section)</td><td><a href="https://claude.ai/code">claude.ai/code</a></td></tr><tr><td>Claude prices</td><td><a href="https://claude.com/pricing">claude.com/pricing</a></td></tr><tr><td>GitHub sign up</td><td><a href="https://github.com/signup">github.com/signup</a></td></tr><tr><td>New repository</td><td><a href="https://github.com/new">github.com/new</a></td></tr><tr><td>Claude GitHub App</td><td><a href="https://github.com/apps/claude">github.com/apps/claude</a></td></tr><tr><td>Which repositories Claude can use</td><td><a href="https://github.com/settings/installations">github.com/settings/installations</a></td></tr><tr><td>Turn on Pages</td><td>Your repository, Settings, Pages, Source: GitHub Actions</td></tr><tr><td>Your arcade link</td><td>https://your-username.github.io/game-arcade/</td></tr><tr><td>Claude app for phones (to make changes on the go)</td><td>App Store or Google Play: search "Claude"</td></tr></tbody></table></div>
-<p>Have fun, and let your kid take the credit.</p>
-    <p style="font-size:14px;color:var(--muted);margin-top:30px"><i>Checked against the Claude and GitHub websites in December 2026. Menus and prices change, so if a screen looks a little different, look for the same words nearby.</i></p>
+    <nav id="contents" class="toc" aria-label="In this guide"><b>In this guide</b><ol><li><a href="#start">Try the games</a></li><li><a href="#first">Build a paddle game</a></li><li><a href="#arcade">Add a rocket and menu</a></li><li><a href="#github">Upload to GitHub</a></li><li><a href="#publish">Play on a phone</a></li><li><a href="#together">Use both tools together</a></li><li><a href="#tools">Codex and Claude Code</a></li><li><a href="#grow">Try a new idea</a></li><li><a href="#fixes">Fixes and credits</a></li></ol></nav>
+<section aria-labelledby="start"><span id="how-it-works" class="old" aria-hidden="true"></span><span id="the-whole-journey-on-one-page" class="old" aria-hidden="true"></span><span id="part-1-one-time-setup" class="old" aria-hidden="true"></span><span id="the-free-route-optional" class="old" aria-hidden="true"></span><h2 id="start">Try the games</h2>
+<p>Ask your kid, “What should happen when I miss?” A point for the computer? A second ball? A very annoyed moon? Play a round together and let them pick one change.</p>
+<div class="examples">
+ <a class="sample" href="chatgpt/arcade/paddle.html"><span class="scene court" aria-hidden="true"><i></i><i></i><i></i></span><b>Pixel Rally</b><small>Beat the computer to five points.</small><em>Play rally</em></a>
+ <a class="sample" href="chatgpt/arcade/rocket.html"><span class="scene space" aria-hidden="true"><i></i><i></i><i></i></span><b>Star Courier</b><small>Dodge rocks and collect ten stars.</small><em>Fly rocket</em></a>
+</div><div class="downloads"><a href="chatgpt/arcade/">Open the arcade menu</a><p>Want a working copy? Download all three files into the same folder, then open <code>index.html</code>. You can give any of them to either chat as a starting point.</p><div><a download="index.html" href="chatgpt/arcade/index.html">↓ index.html</a> <a download="paddle.html" href="chatgpt/arcade/paddle.html">↓ paddle.html</a> <a download="rocket.html" href="chatgpt/arcade/rocket.html">↓ rocket.html</a></div></div>
+<p>You’ll make a paddle game, a rocket game and a menu that opens both. Each is a single file. Try the first game before you decide whether to build the rest.</p>
+<h3 id="what-it-costs-honestly">What you need</h3>
+<p>On a computer, make a folder called <b>My Arcade</b>. Pick <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://claude.ai/">Claude</a>. The prompts work in either chat. You can start on the <a href="https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq">ChatGPT Free</a> or <a href="https://claude.com/pricing">Claude Free</a> plan within its limits. The optional publishing steps use a free GitHub account and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages</a>.</p>
+<div class="box tip"><div class="bt">The grown-up runs the chat</div><p>Use your own accounts and keep your child’s details out of the prompts. <a href="https://www.anthropic.com/legal/consumer-terms">Claude</a> requires users to be 18 or older, subject to local rules. For <a href="https://help.openai.com/en/articles/8313401-is-chatgpt-safe-for-all-ages">ChatGPT</a>, handle all chat yourself for children under 13. Teens under 18 need parental permission and must meet the local minimum age.</p></div>
+<p class="path"><a href="#first">Build the game</a> → <a href="#arcade">Make a menu</a> → <a href="#github">Share it</a></p>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="first"><span id="part-2-game-1-start-with-an-8-bit-game" class="old" aria-hidden="true"></span><h2 id="first">Make your first game</h2>
+<h3 class="step"><span class="n">1</span>Let your kid choose one twist</h3>
+<p>Sketch the court on paper. Ask where their thumb will go. If they want to bounce a tiny planet, change “ball” to “planet” in the prompt. Keep the other rules for your first round.</p>
+<h3 class="step"><span class="n">2</span>Paste this into a new chat</h3>
+<p>Open <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://claude.ai/">Claude</a> and paste the full prompt. HTML holds the page, CSS controls its look and JavaScript makes it move. The chat can put all three in one file.</p>
+<div class="box prompt"><div class="bt">Make Pixel Rally</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Make Pixel Rally">Copy</button><p class="code">Make a phone game called Pixel Rally in a single file named paddle.html. Put all HTML, CSS and JavaScript inside it. Draw everything in code. No external files, network calls, accounts, ads or tracking.
+
+Use a dark 8-bit court. Let me drag anywhere on the court to move my blue paddle. The computer moves the top paddle. Speed up the ball a little after each hit, with a sensible limit. First to five points wins.
+
+Include Play, Pause, Resume and Play again. Add an Arcade link to index.html. Support touch and arrow keys. Keep the game still until I press Play. Give me the complete file to download or one complete HTML code block.</p></div>
+<h3 class="step"><span class="n">3</span>Save it and play a round</h3>
+<div class="tw"><table><thead><tr><th scope="col">If you’re using</th><th scope="col">Where to look</th></tr></thead><tbody><tr><td><a href="https://chatgpt.com/">ChatGPT</a></td><td>Try <a href="https://help.openai.com/en/articles/20001246-working-with-writing-blocks-and-code-blocks-in-chatgpt">Preview</a> on the code block if it appears. Download the HTML file or copy the code.</td></tr><tr><td><a href="https://claude.ai/">Claude</a></td><td>If the game opens in an <a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">artifact</a>, try it there. Look for a download or copy option. You can also ask for the full HTML in one code block.</td></tr></tbody></table></div>
+<p>Save <code>paddle.html</code> in My Arcade. Double-click it to play in a browser. The Arcade link will work once you make the menu in Step 5.</p>
+<div class="box tip"><div class="bt">If you only get code</div><p>Click Copy on the code block. Paste into Notepad on Windows or TextEdit on Mac after choosing Format → Make Plain Text. Save as <code>paddle.html</code> in My Arcade. In Notepad choose All files. Check that the name ends in <code>.html</code> without an extra <code>.txt</code>.</p></div>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="arcade"><span id="part-3-game-2-get-fancier-with-javascript" class="old" aria-hidden="true"></span><h2 id="arcade">Add a rocket game and a menu</h2>
+<h3 class="step"><span class="n">4</span>Give the rocket a delivery to make</h3>
+<p>In the same chat, request a second file. Save it beside <code>paddle.html</code>. Ask your kid how they could tell the stars and rocks apart if the screen were black and white.</p>
+<div class="box prompt"><div class="bt">Make Star Courier</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Make Star Courier">Copy</button><p class="code">Create a separate file called rocket.html. Make Star Courier, a touch game where I drag a rocket left and right. Catch ten gold stars to win. Hitting a gray rock costs one of three lives. Give me a second of protection after a hit. Start slowly and make later drops faster.
+
+Draw the stars and jagged rocks with different silhouettes. Show stars and lives. Include Play, Pause, Resume, Play again and an Arcade link to index.html. Put all HTML, CSS and JavaScript in this file. Draw everything in code. No external resources, network calls or tracking. Return only the new, complete file.</p></div>
+<span id="part-4-a-start-page-to-pick-a-game" class="old" aria-hidden="true"></span><h3 class="step"><span class="n">5</span>Give both games a front door</h3>
+<div class="box prompt"><div class="bt">Make the start page</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Make the start page">Copy</button><p class="code">Make index.html for Our Pocket Arcade. Use two large, illustrated buttons. Pixel Rally opens paddle.html. Star Courier opens rocket.html. Use those exact relative links with no leading slash. Fit both buttons on a phone. Draw the art with CSS. Return one complete HTML file with no external resources. Leave both games unchanged.</p></div>
+<p>Save the new file as <code>index.html</code>. Open it by double-clicking the file. Each game’s Arcade link should bring you back to the menu.</p>
+<div class="tw"><table><thead><tr><th scope="col">Save these files together</th><th scope="col">What opens</th></tr></thead><tbody><tr><td>index.html</td><td>The menu with two games</td></tr><tr><td>paddle.html</td><td>Pixel Rally</td></tr><tr><td>rocket.html</td><td>Star Courier</td></tr></tbody></table></div>
+<div class="box tip"><div class="bt">Let your kid try it without coaching</div><p>Open index.html. Can they start a game, pause, continue and play again? Can they return to the menu and open the other game? If they get stuck, ask what they expected that button to do.</p></div>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="github"><h2 id="github">Put the files on GitHub</h2>
+<h3 class="step"><span class="n">6</span>Make a public folder for your arcade</h3>
+<p>You can stop here and play on your computer. For a public phone link, sign in or <a href="https://github.com/signup">create a free GitHub account</a>. Use an adult’s account. Your username will be part of the address.</p>
+<p>At <a href="https://github.com/new">github.com/new</a>, create a repository, a folder that tracks changes. Name it <code>game-arcade</code>, choose <b>Public</b>, turn on <b>Add README</b> and select <b>Create repository</b>. If you already use that name, choose another and use it below.</p>
+<figure style="max-width:585px"><img loading="lazy" width="1600" height="1251" src="img/newrepo.webp" alt="The form with game-arcade, Public, Add README and Create repository marked."><figcaption>GitHub may arrange these settings differently.</figcaption></figure>
+<h3 class="step"><span class="n">7</span>Upload three files</h3>
+<div class="box warn"><div class="bt">Look before you commit</div><p>Anyone can read a public repository, including older versions. Leave out real names, school details, family photos, chat transcripts, passwords and keys. Only upload the three game files.</p></div>
+<p>On the repository’s <b>Code</b> tab, choose <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">Add file → Upload files</a>. Drag in the three HTML files themselves. They should sit next to README.md. Use the message “First playable arcade”, choose the main branch and click <b>Commit changes</b>. A commit is a saved version.</p>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="publish"><h2 id="publish">Play on a phone</h2>
+<h3 class="step"><span class="n">8</span>Turn on GitHub Pages</h3>
+<p>In the new repository, open <b>Settings → Pages</b>. Under <b>Build and deployment</b>, choose these <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">publishing settings</a> and click <b>Save</b>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Setting</th><th scope="col">Choose</th></tr></thead><tbody><tr><td>Source</td><td>Deploy from a branch</td></tr><tr><td>Branch</td><td>main</td></tr><tr><td>Folder</td><td>/ (root)</td></tr></tbody></table></div>
+<div class="box tip"><div class="bt">Already have an arcade?</div><p>If your existing site uses GitHub Actions to build a Python game, keep its publishing settings. Use a new repository for this exercise, or ask your coding tool to add the HTML games to the existing build.</p></div>
+<h3 class="step"><span class="n">9</span>Open the game link</h3>
+<p>Publishing can take <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">up to ten minutes</a>. Return to <b>Settings → Pages</b> and open the website link. This is what it looks like with the example repository name. Replace both parts with your own if needed.</p>
+<div class="address">
+ <div class="fields"><label>GitHub username<input id="account" aria-describedby="explain" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="39" placeholder="your-username"></label>
+ <label>Repository name<input id="project" aria-describedby="explain" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="game-arcade"></label></div>
+ <small id="explain">Optional. These examples stay on your device.</small>
+ <output for="account project">https://your-username.github.io/game-arcade/</output></div>
+<p>Send the website link to your phone. Open each game in the browser, move with one thumb and try Pause after rotating the screen. Return to the menu from each game.</p>
+<div class="box tip"><div class="bt">Which link do I share?</div><p>The address containing <b>github.io</b> opens the arcade. The <b>github.com</b> address opens your files. A link to your chat may show your messages. Send only the game link.</p></div>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="together"><span id="part-5-keep-improving-the-fun-part" class="old" aria-hidden="true"></span><h2 id="together">Use ChatGPT and Claude together</h2>
+<p>You can keep working in one chat. If you want a second opinion, let one tool build and the other review. You can swap their roles on the next round.</p>
+<h3 class="step"><span class="n">10</span>Show the reviewer the version you played</h3>
+<p>Suppose Claude built the game and your kid says, “My thumb hides the paddle.” Save a working copy outside My Arcade. Give ChatGPT the current file or paste the code. Include the phone model and what your kid noticed. The second chat needs that context.</p>
+<div class="box prompt"><div class="bt">Ask for a playtest review</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Ask for a playtest review">Copy</button><p class="code">I’m sharing the current game. Review it without editing anything. Imagine a child playing on a small phone. Find up to three problems with touch controls, difficulty or restarting. For each one, give me a way to reproduce it and one small fix. Separate what you tested from what you inferred.</p></div>
+<h3 class="step"><span class="n">11</span>Pick one fix and send it back</h3>
+<p>Try the reviewer’s test yourself. If you can reproduce the problem, take one change back to the original chat. Here’s how you might ask Claude to fix the controls.</p>
+<div class="box prompt"><div class="bt">Bring one suggestion back</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Bring one suggestion back">Copy</button><p class="code">Our playtester says the paddle disappears under their thumb. Change only the controls so dragging anywhere on the court moves the paddle. Keep the rules, look, file name and links. Give me the complete updated file and two checks I can do on a phone.</p></div>
+<p>If both tools can access GitHub, give the reviewer the branch and latest commit. Let only one tool edit at a time. After a change, start the next review from the updated version.</p>
+<h3 class="step"><span class="n">12</span>Replace one file and test again</h3>
+<p>Keep your backup. Test the new file locally. On GitHub, <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files">open the file and choose Edit</a>, replace its contents with the full new code, check the changes and commit to your publishing branch. Reopen the same game link after deployment. If play gets worse, put the saved code back the same way.</p>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="tools"><h2 id="tools">Let a coding tool edit the files</h2>
+<p>Once you have several files, you might want the tool to edit them on GitHub. This is optional. Some plans charge for this. You can keep using the file method above.</p>
+<h3>Connect one tool to your arcade</h3>
+<div class="tw"><table><thead><tr><th scope="col">Tool</th><th scope="col">How to start</th></tr></thead><tbody><tr><td><a href="https://chatgpt.com/codex">OpenAI Codex</a></td><td>Check <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan">plan access</a>, then connect GitHub when prompted. Select the arcade repository in <a href="https://learn.chatgpt.com/docs/cloud">Codex Cloud</a> and set up its environment if needed.</td></tr><tr><td><a href="https://claude.ai/code">Claude Code</a></td><td>Check <a href="https://code.claude.com/docs/en/claude-code-on-the-web">cloud access</a>. Follow the <a href="https://code.claude.com/docs/en/web-quickstart">GitHub setup</a>, authorize the Claude GitHub App and choose the arcade repository for your session.</td></tr></tbody></table></div>
+<p>Limit access to the arcade repository. If it’s missing, check the signed-in account and <a href="https://github.com/settings/installations">GitHub App permissions</a>. A connection that can read files may lack permission to save them.</p>
+<h3>Review the change before publishing</h3>
+<p>A branch is a separate copy of the work in progress. A pull request proposes adding those changes to your main version. Ask for a small change on a branch first.</p>
+<div class="box prompt"><div class="bt">Request one change</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Request one change">Copy</button><p class="code">Start from the latest main branch of my arcade. On a new branch, fix only the Pause button in rocket.html so it stays visible in landscape. Test both orientations. Tell me what you could and could not test. Open a pull request if you have access. Leave it unmerged.</p></div>
+<p>Open the pull request or create one from the proposed branch. Read the changed files and test results. If you’re happy with them, choose <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/merging-a-pull-request">Merge pull request</a> and confirm. Wait for Pages, then test the phone link.</p>
+<figure style="max-width:585px"><img loading="lazy" width="1536" height="776" src="img/merge.webp" alt="An example GitHub pull request with Merge pull request highlighted beside Confirm merge."><figcaption>Your change will have its own title. Check the files before you merge.</figcaption></figure>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="grow"><span id="tips-from-experience" class="old" aria-hidden="true"></span><h2 id="grow">What to try next</h2>
+<p>Ask your kid, “What would make you want to play one more round?” Have them draw the change. Pick the smallest part you can try in one sitting.</p>
+<h3>Give the chat a few ground rules</h3>
+<div class="box prompt"><div class="bt">Keep a working game</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Keep a working game">Copy</button><p class="code">We’re building a family arcade. Keep each game easy to play with one thumb. Use original art and distinguish objects by shape as well as color. Keep the existing links and game rules unless I ask for a change. After each edit, tell me what changed and how to test it.</p></div>
+<h3>Add one surprising moment</h3>
+<p>Try a comet tail after three paddle hits, or a quiet practice round before the rocks start falling. Ask your kid to play once without hints. Watch where their finger goes first.</p>
+<div class="gallery">
+  <figure><img src="img/boxing.webp" width="900" height="430" loading="lazy" alt="Two toy boxers in a schoolyard ring"><figcaption>Try a wide view for two players.</figcaption></figure>
+  <figure><img src="img/defense.webp" width="390" height="570" loading="lazy" alt="A toy defense game on a winding path across the bedroom floor"><figcaption>Try a tall view for a winding path.</figcaption></figure></div>
+<h3>Try a small 3D scene</h3>
+<div class="box prompt"><div class="bt">Make a separate experiment</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Make a separate experiment">Copy</button><p class="code">Plan a new 3D game where a toy rover collects three batteries on a bedroom floor. Start with one room and one touch control. Suggest the simplest first version, list any extra files it needs and explain how I can test it. Leave the arcade unchanged.</p></div>
+<div class="box tip"><div class="bt">Other ways to build</div><p>For a Python game, ask how to package it for the browser and publish the build with GitHub Actions. For a separate site aimed at adults or eligible teens, <a href="https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites">ChatGPT Sites</a> can offer a private preview. Check link access before sharing. Sites cannot target children under 13 or the applicable age of digital consent.</p></div>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<section aria-labelledby="fixes"><span id="troubleshooting" class="old" aria-hidden="true"></span><h2 id="fixes">If something goes wrong</h2>
+<div class="tw"><table><thead><tr><th scope="col">What you see</th><th scope="col">What to try</th></tr></thead><tbody><tr><td>Code instead of a game</td><td>Check the .html ending. Copy only the code inside the block, without the surrounding backticks. Open the saved file in a browser.</td></tr><tr><td>A 404 page</td><td>Check that index.html is lowercase and beside README.md. Check the branch and folder in Pages, then look for a failed deployment in Actions.</td></tr><tr><td>The menu works but one game does not</td><td>Match the spelling and case of paddle.html and rocket.html. Remove any leading slash from the menu links.</td></tr><tr><td>The old version still loads</td><td>Check that the right file is on the published branch. Wait for deployment, then try a private browser tab.</td></tr><tr><td>The second tool gives advice about an older version</td><td>Give it the current file or commit. Ask it to describe the controls it sees before suggesting a fix.</td></tr></tbody></table></div>
+<div class="box prompt"><div class="bt">Report a bug</div><button class="copy" type="button" aria-live="polite" aria-label="Copy prompt for Report a bug">Copy</button><p class="code">On my phone in landscape, I tap Pause. I expect the rocket and rocks to stop, but the rocks keep falling. Explain the likely cause, fix only that problem and return the complete file. Give me one way to check that Resume still works.</p></div>
+<h3 id="who-owns-your-game-copyright-and-licensing">Art, credit and sharing</h3>
+<p>Use your own work or material you have permission to use. Record each creator, source and license. A <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository">public repository</a> does not automatically give others permission to reuse your work. Choose a license if you want to allow reuse.</p>
+<p>Read <a href="https://openai.com/policies/terms-of-use/">OpenAI’s terms</a> and <a href="https://www.anthropic.com/legal/consumer-terms">Anthropic’s terms</a> for rights to generated output. Copyright is a separate question. In the US, the <a href="https://www.copyright.gov/newsnet/2025/1060.html">Copyright Office</a> looks for human creative authorship. Prompts alone generally do not establish it. Keep your original sketches and drafts.</p>
+<h3 id="quick-reference">Useful links</h3>
+<p>Chat with <a href="https://chatgpt.com/">ChatGPT</a> or <a href="https://claude.ai/">Claude</a>. <a href="https://github.com/new">Create a repository</a>, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">set up Pages</a> or <a href="https://tmhon6.github.io/games/guide/chatgpt/arcade/">play the sample arcade</a>.</p>
+<a class="jump" href="#contents">Back to contents ↑</a></section>
+<p><small>Checked in December 2026. Menu labels and access can vary by account.</small></p>
   </main>
-  <footer>© 2026 TM Hong. All rights reserved. Free to read and share for personal use.<br /><a href="../">Play the games</a></footer>
+  <footer>© 2026 TM Hong. All rights reserved. Free to read and share for personal use.<br><a href="../">All games</a> &nbsp; <a href="chatgpt/arcade/">Sample arcade</a></footer>
   <script>
 document.querySelectorAll('.prompt .copy').forEach(function(button){
   button.addEventListener('click', async function(){
@@ -220,6 +282,20 @@ document.querySelectorAll('.prompt .copy').forEach(function(button){
     setTimeout(()=>{button.textContent='Copy'},2100);
   });
 });
+const account=document.getElementById('account');
+const project=document.getElementById('project');
+const showAddress=()=>{
+  const who=account.value.trim().toLowerCase();
+  const repo=project.value.trim();
+  let output='https://'+(who||'your-username')+'.github.io/'+(repo||'game-arcade')+'/';
+  if(who&&!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(who))output='Type only the username, without @ or a web address.';
+  else if(repo&&(!/^[a-zA-Z0-9_.-]+$/.test(repo)||/^\.+$/.test(repo)))output='Type just the repository name, without spaces or slashes.';
+  else if(who && repo.toLowerCase()===who+'.github.io')output='https://'+who+'.github.io/';
+  document.querySelector('output').textContent=output;
+};
+for(const input of [account,project])input.addEventListener('input',showAddress);
+showAddress();
+
   </script>
 </body>
 </html>
